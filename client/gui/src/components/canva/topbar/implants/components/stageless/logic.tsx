@@ -97,6 +97,8 @@ export interface ImplantFormData {
   copyPeStrings: string;
   customCopyPeStrings: boolean;
   peHeadersPatch: PatchToggle;
+  antiDebug: PatchToggle;
+  antiVm: PatchToggle;
   showConhost: boolean;
   donutEntropy: DonutEntropy;
   donutCompress: DonutCompress;
@@ -499,6 +501,8 @@ export const buildImplantConfig = (data: ImplantFormData) => ({
   etw_patch: data.etwPatch,
   amsi_patch: data.amsiPatch,
   pe_headers_patch: data.peHeadersPatch,
+  anti_debug: data.antiDebug,
+  anti_vm: data.antiVm,
   ...(data.os === "windows" && isExeFormat(data.format)
     ? { show_conhost: data.showConhost ? "on" : "off" }
     : {}),
@@ -589,6 +593,8 @@ const b = 1.1;
 let c = "example";`,
   customCopyPeStrings: false,
   peHeadersPatch: "off",
+  antiDebug: "on",
+  antiVm: "off",
   showConhost: false,
   donutEntropy: "encrypt",
   donutCompress: "none",

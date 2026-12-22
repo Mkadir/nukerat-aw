@@ -124,6 +124,24 @@ export default ({
       />
       <span className="text-[13px] text-[#cecece]">Wipe PE headers in memory</span>
     </label>
+
+    <label className="flex items-center gap-2 mb-3 cursor-pointer">
+      <Checkbox
+        className="size-[18px] cursor-pointer shrink-0 border-[#454545] data-[state=checked]:border-[#5a5a5a] data-[state=checked]:bg-[#2a2a2a] data-[state=checked]:text-[#cecece]"
+        checked={formData.antiDebug === "on"}
+        onCheckedChange={(v) => handleFormChange("antiDebug", v === true ? "on" : "off")}
+      />
+      <span className="text-[13px] text-[#cecece]">Anti-debug gate</span>
+    </label>
+
+    <label className="flex items-center gap-2 mb-3 cursor-pointer">
+      <Checkbox
+        className="size-[18px] cursor-pointer shrink-0 border-[#454545] data-[state=checked]:border-[#5a5a5a] data-[state=checked]:bg-[#2a2a2a] data-[state=checked]:text-[#cecece]"
+        checked={formData.antiVm === "on"}
+        onCheckedChange={(v) => handleFormChange("antiVm", v === true ? "on" : "off")}
+      />
+      <span className="text-[13px] text-[#cecece]">Anti-VM / sandbox gate</span>
+    </label>
       </>
     ) : null}
   </div>

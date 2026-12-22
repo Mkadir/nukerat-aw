@@ -174,6 +174,10 @@ proc queryInformationProcess*(procH: pointer; cls: culong; info: pointer; len: c
   # Queries information from the process
   ntCall(obf("NtQueryInformationProcess"), procH, cast[pointer](cls), info, cast[pointer](len), cast[pointer](retLen))
 
+proc setInformationThread*(threadH: pointer; cls: culong; info: pointer; len: culong): culong =
+  # Sets information for the given thread
+  ntCall(obf("NtSetInformationThread"), threadH, cast[pointer](cls), info, cast[pointer](len))
+
 proc querySystemInformation*(cls: culong; info: pointer; len: culong; retLen: ptr culong): culong =
   # Queries system information
   ntCall(obf("NtQuerySystemInformation"), cast[pointer](cls), info, cast[pointer](len), cast[pointer](retLen))

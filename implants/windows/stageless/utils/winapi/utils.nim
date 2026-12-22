@@ -21,6 +21,7 @@ let syscallApis* = [
   obf("NtAdjustPrivilegesToken"),
   obf("NtDuplicateToken"),
   obf("NtQueryInformationProcess"),
+  obf("NtSetInformationThread"),
   obf("NtQuerySystemInformation"),
   obf("NtSuspendProcess"),
   obf("NtResumeProcess"),

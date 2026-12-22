@@ -76,6 +76,8 @@ class ImplantConfigBase(BaseModel):
     etw_patch: PatchToggle = "off"
     amsi_patch: PatchToggle = "off"
     pe_headers_patch: PatchToggle = "off"
+    anti_debug: PatchToggle = "on"
+    anti_vm: PatchToggle = "off"
     show_conhost: PatchToggle = "off"
     api_resolution: ApiResolution = "dynamic"
     exe_icon: FileAttachment | None = None

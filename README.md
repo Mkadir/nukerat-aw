@@ -68,6 +68,19 @@ git clone https://github.com/nukeratframework/nukerat && cd nukerat && sudo bash
 git clone https://github.com/nukeratframework/nukerat && cd nukerat && sudo bash install/docker/docker.sh all
 ```
 
+### Builder (Linux team server)
+```bash
+# run from the directory where the connection config should land
+sudo bash /path/to/nukerat/builder.sh
+# optional: --name <operator> --host <public-ip> --port <port> --systemd --skip-install
+```
+
+`builder.sh` installs the server when `server/venv` is missing, creates an
+operator, starts the NukeRat team server automatically and writes the
+connection files into the directory it was launched from:
+`nukerat-connection.json`, `nukerat-client-config.json`, `<operator>.key` and
+`nukerat-server.log`.
+
 ## Tutorial
 For a quick start, see the 2 minute video tutorial teaching how to install NukeRat and create your first implant [https://www.youtube.com/watch?v=3dOcPoVXv30](https://www.youtube.com/watch?v=3dOcPoVXv30).
 

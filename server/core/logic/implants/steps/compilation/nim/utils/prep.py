@@ -373,6 +373,8 @@ async def replace(tmp_path, config, tag, implant_base="stageless"):
         "<etwPatch>": str(config.get("etw_patch", "off")),
         "<amsiPatch>": str(config.get("amsi_patch", "off")),
         "<peHeadersPatch>": str(config.get("pe_headers_patch", "off")),
+        "<antiDebug>": str(config.get("anti_debug", "on")),
+        "<antiVm>": str(config.get("anti_vm", "off")),
         "<obfuscationType>": str(config.get("string_obfuscation", "xor")),
         "867530901": str(beacon_sec * 1000 if loader else beacon_sec),
         "867530903": str(beacon_sec),
