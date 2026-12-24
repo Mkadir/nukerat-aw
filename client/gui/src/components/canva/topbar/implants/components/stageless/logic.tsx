@@ -39,6 +39,15 @@ export const sleepMaskOptions: { value: SleepMaskMode; label: string }[] = [
   { value: "zilean", label: "Zilean" },
 ];
 export type StringObfuscationMode = "off" | "xor" | "rc4";
+export type PersistenceMode = "off" | "runkey_hkcu" | "schtask_logon" | "startup_lnk" | "all";
+
+export const persistenceOptions: { value: PersistenceMode; label: string }[] = [
+  { value: "off", label: "Off" },
+  { value: "runkey_hkcu", label: "Run key (HKCU)" },
+  { value: "schtask_logon", label: "Scheduled task (logon)" },
+  { value: "startup_lnk", label: "Startup folder shortcut" },
+  { value: "all", label: "All of the above" },
+];
 export type ApiResolutionMode = "dynamic";
 export type WinApiMethod = "indirect";
 export type DonutEntropy = "none" | "random" | "encrypt";
@@ -99,6 +108,8 @@ export interface ImplantFormData {
   peHeadersPatch: PatchToggle;
   antiDebug: PatchToggle;
   antiVm: PatchToggle;
+  persistence: PersistenceMode;
+  persistName: string;
   showConhost: boolean;
   donutEntropy: DonutEntropy;
   donutCompress: DonutCompress;
@@ -503,6 +514,8 @@ export const buildImplantConfig = (data: ImplantFormData) => ({
   pe_headers_patch: data.peHeadersPatch,
   anti_debug: data.antiDebug,
   anti_vm: data.antiVm,
+  persistence: data.persistence,
+  persist_name: data.persistName.trim(),
   ...(data.os === "windows" && isExeFormat(data.format)
     ? { show_conhost: data.showConhost ? "on" : "off" }
     : {}),
@@ -595,6 +608,8 @@ let c = "example";`,
   peHeadersPatch: "off",
   antiDebug: "on",
   antiVm: "off",
+  persistence: "off",
+  persistName: "RuntimeBroker",
   showConhost: false,
   donutEntropy: "encrypt",
   donutCompress: "none",

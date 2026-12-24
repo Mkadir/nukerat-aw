@@ -1,5 +1,6 @@
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import {
   Select,
@@ -10,7 +11,7 @@ import {
 } from "@/components/ui/select";
 import { TriangleAlertIcon } from "lucide-react";
 import type { ImplantFormChange, ImplantFormData } from "../logic";
-import { sleepMaskOptions, usesWindowsRuntime } from "../logic";
+import { persistenceOptions, sleepMaskOptions, usesWindowsRuntime } from "../logic";
 
 export default ({
   formData,
@@ -142,6 +143,34 @@ export default ({
       />
       <span className="text-[13px] text-[#cecece]">Anti-VM / sandbox gate</span>
     </label>
+
+    <div className="mb-3 space-y-1.5">
+      <label className="block text-[12px] text-[#6e6e6e] uppercase tracking-widest">Persistence</label>
+      <Select value={formData.persistence} onValueChange={(v) => handleFormChange("persistence", v as ImplantFormData["persistence"])}>
+        <SelectTrigger className="w-[15rem] bg-[#212121] border-[#363636] text-[#cecece] text-[13.5px] rounded px-3 py-1.5 h-auto focus:border-[#555] focus-visible:ring-0">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {persistenceOptions.map(({ value, label }) => (
+            <SelectItem key={value} value={value}>
+              {label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+
+    {formData.persistence !== "off" ? (
+      <div className="mb-3 space-y-1.5">
+        <label className="block text-[12px] text-[#6e6e6e] uppercase tracking-widest">Persistence name</label>
+        <Input
+          value={formData.persistName}
+          onChange={(e) => handleFormChange("persistName", e.target.value)}
+          className="w-[15rem] bg-[#212121] border-[#363636] text-[#cecece] text-[13.5px] rounded px-3 py-1.5 h-auto"
+          placeholder="RuntimeBroker"
+        />
+      </div>
+    ) : null}
       </>
     ) : null}
   </div>

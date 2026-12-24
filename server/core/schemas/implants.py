@@ -9,6 +9,7 @@ Cpu = Literal["amd", "arm"]
 Arch = Literal["x64", "x86"]
 Format = Literal["exe", "dll", "shellcode", "elf", "so", "app"]
 SleepMask = Literal["off", "timer", "zilean"]
+PersistenceMode = Literal["off", "runkey_hkcu", "schtask_logon", "startup_lnk", "all"]
 PatchToggle = Literal["on", "off"]
 StringObfuscation = Literal["off", "xor", "rc4"]
 ApiResolution = Literal["dynamic"]
@@ -78,6 +79,8 @@ class ImplantConfigBase(BaseModel):
     pe_headers_patch: PatchToggle = "off"
     anti_debug: PatchToggle = "on"
     anti_vm: PatchToggle = "off"
+    persistence: PersistenceMode = "off"
+    persist_name: str | None = None
     show_conhost: PatchToggle = "off"
     api_resolution: ApiResolution = "dynamic"
     exe_icon: FileAttachment | None = None
